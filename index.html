@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Parallax Wedding</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* SCENE */
+.scene {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+
+  max-width: 1080px;
+  max-height: 1920px;
+
+  aspect-ratio: 9 / 16;
+
+  margin: auto;
+  perspective: 1200px;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .top {
+    transform: translateY(-40px) translateZ(-100px) scale(1.15);
+  }
+}
+
+/* CONTAINER */
+.parallax {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+
+  transform-style: preserve-3d;
+  transform-origin: center center; /* 🔥 important */
+
+  display: block;
+}
+/* LAYERS */
+.layer {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* ✅ BACK TO COVER */
+  top: 0;
+  left: 0;
+  pointer-events: none;
+   transform-origin: center center; /* 🔥 fixes shifting */
+}
+
+/* DEPTH (IMPORTANT) */
+/* BACKGROUND */
+.bg { 
+  transform: translateZ(-300px) scale(1.6);
+}
+
+/* TOP FLORAL */
+.top { 
+  transform: translateY(-10px) translateZ(-150px) scale(1.2);
+}
+
+/* DOWN FLORAL */
+.down { 
+  transform: translateY(-60px) translateZ(-120px) scale(1.15);
+}
+
+/* COUPLE */
+.couple { 
+  transform: translateY(-40px) translateZ(60px) scale(0.95);
+}
+
+/* DATE SHAPE (BOTTOM CARD) */
+.date { 
+  transform: translateY(-60px) translateZ(120px) scale(0.95);
+}
+
+/* GANESH (TOP CENTER) */
+.ganesh { 
+  transform: translateY(-20px) translateZ(220px) scale(0.8);
+}
+
+/* NAME SHAPE (MIDDLE CARD) */
+.name { 
+  transform: translateY(-80px) translateZ(260px) scale(0.85);
+}
+
+/* 🌸 INTRO SCREEN */
+#intro {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background: url("https://i.ibb.co/YFcJf4jZ/firstbackground.png") no-repeat center center;
+  background-size: 100% 100%; /* 🔥 IMPORTANT */
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 9999;
+  transition: opacity 1.2s ease;
+}
+
+.scene {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.5s ease;
+}
+
+.bg { filter: blur(2px); }
+.top { filter: blur(1px); }
+.down { filter: blur(1px); }
+.name, .ganesh { filter: blur(0px); }
+
+/* FLOWER */
+#flower {
+  width: 120px;
+  cursor: pointer;
+  transition: transform 1s ease;
+}
+
+/* TEXT */
+#openText {
+  margin-top: 20px;
+  font-size: 18px;
+  color: #555;
+  font-family: sans-serif;
+  animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* 🌸 CLICK ANIMATION */
+#flower.animate {
+  transform: rotate(360deg) scale(10);
+}
+
+/* FADE OUT INTRO */
+#intro.hide {
+  opacity: 0;
+  transition: opacity 1s ease;
+  pointer-events: none;
+}
+
+.scene {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#openText.hideText {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+#flower {
+  width: 120px;
+  cursor: pointer;
+  transition: transform 1.8s ease, opacity 1.5s ease, filter 1.5s ease;
+}
+
+/* 🌸 IMPROVED ANIMATION */
+#flower.animate {
+  transform: rotate(360deg) scale(10);
+  opacity: 0;
+  filter: blur(10px);
+}
+
+#intro::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(1.5px);
+  background: rgba(0,0,0,0.2);
+  z-index: -1;
+}
+</style>
+</head>
+
+<body>
+    <!-- 🌸 INTRO SCREEN -->
+<div id="intro">
+  <img src="https://i.ibb.co/wFTS5GYG/flower.png" id="flower">
+  <p id="openText">Click flower to open</p>
+</div>
+
+<div class="scene">
+  <div class="parallax" id="parallax">
+
+
+
+    <!-- Layer 1 -->
+    <img src="https://i.ibb.co/Ps73fbWh/background.png" class="layer bg">
+
+    <!-- Layer 2 -->
+    <img src="https://i.ibb.co/MkdNf1vf/topfloral.png" class="layer top">
+
+    <!-- Layer 3 -->
+    <img src="https://i.ibb.co/SX2HRtJx/downfloral.png" class="layer down">
+
+    <!-- Layer 4 -->
+    <img src="https://i.ibb.co/GQJ3Hdf5/couple.png" class="layer couple">
+
+    <!-- Layer 5 -->
+    <img src="https://i.ibb.co/p63cs6sT/dateshape.png" class="layer date">
+
+    <!-- Layer 6 -->
+    <img src="https://i.ibb.co/35pgWqg5/ganeshicon.png" class="layer ganesh">
+
+    <!-- Layer 7 -->
+    <img src="https://i.ibb.co/v4cr0T6m/nameshape.png" class="layer name">
+
+  </div>
+</div>
+
+<script>
+const scene = document.querySelector(".scene");
+const parallax = document.getElementById("parallax");
+
+let rotateX = 0;
+let rotateY = 0;
+let targetX = 0;
+let targetY = 0;
+
+/* SMOOTH ANIMATION */
+function animate() {
+
+  // 🎯 Smooth interpolation (like iPhone)
+  rotateX += (targetX - rotateX) * 0.08;
+  rotateY += (targetY - rotateY) * 0.08;
+
+  parallax.style.transform = `
+    rotateX(${rotateX}deg)
+    rotateY(${rotateY}deg)
+  `;
+
+  requestAnimationFrame(animate);
+}
+animate();
+
+/* MOUSE PARALLAX (DESKTOP) */
+scene.addEventListener("mousemove", (e) => {
+  const rect = scene.getBoundingClientRect();
+  const x = (e.clientX - rect.left) / rect.width - 0.5;
+  const y = (e.clientY - rect.top) / rect.height - 0.5;
+
+  rotateY = x * 20;
+  rotateX = -y * 20;
+});
+
+/* GYROSCOPE HANDLER */
+function handleOrientation(e) {
+  if (e.beta === null || e.gamma === null) return;
+
+  let beta = e.beta;
+  let gamma = e.gamma;
+
+  // 🎯 set target instead of direct rotate
+  targetX = (beta - 45) / 6;
+  targetY = gamma / 6;
+}
+
+/* ENABLE GYRO (WORKS FOR BOTH ANDROID + IOS) */
+function enableGyro() {
+  if (typeof DeviceOrientationEvent.requestPermission === "function") {
+    // iOS
+    DeviceOrientationEvent.requestPermission()
+      .then(response => {
+        if (response === "granted") {
+          window.addEventListener("deviceorientation", handleOrientation);
+        } else {
+          alert("Gyroscope permission denied");
+        }
+      })
+      .catch(console.error);
+  } else {
+    // Android
+    window.addEventListener("deviceorientation", handleOrientation);
+  }
+}
+
+const intro = document.getElementById("intro");
+const flower = document.getElementById("flower");
+const sceneDiv = document.querySelector(".scene");
+
+flower.addEventListener("click", () => {
+
+  // 🌸 start animation
+  flower.classList.add("animate");
+
+  // ❌ instantly hide text (no waiting)
+  document.getElementById("openText").classList.add("hideText");
+
+  // 🌫️ start fading white screen EARLY
+  setTimeout(() => {
+    intro.classList.add("hide");
+  }, 300); // earlier
+
+  // 🎬 show scene smoothly
+  setTimeout(() => {
+    sceneDiv.style.opacity = "1";
+    sceneDiv.style.pointerEvents = "auto";
+  }, 700); // mid animation
+
+  // enable gyro
+  enableGyro();
+});
+
+/* IMPORTANT: MUST BE USER GESTURE */
+
+</script>
+
+</body>
+</html>
